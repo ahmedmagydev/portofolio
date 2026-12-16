@@ -22,3 +22,12 @@ python -m http.server 8000
 ## Deploy
 
 Works as-is on GitHub Pages: Settings → Pages → Deploy from branch `main`, folder `/ (root)`.
+
+## Cache busting
+
+CSS and JS links in `index.html` carry a `?v=` stamp. Bump it on every
+release so returning visitors get the new files instead of cached ones:
+
+```bash
+V=$(date +%Y%m%d%H%M); sed -i -E "s/\?v=[0-9]+/?v=$V/g" index.html
+```
