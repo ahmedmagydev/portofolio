@@ -111,5 +111,18 @@
   toggle.addEventListener('click', () => nav.classList.toggle('open'));
   links.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => nav.classList.remove('open')));
 
+  // Theme toggle (dark is default)
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeToggle');
+  const syncLabel = () => themeBtn.setAttribute('aria-label',
+    root.getAttribute('data-theme') === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+  syncLabel();
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncLabel();
+  });
+
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
