@@ -15,6 +15,8 @@ window.I18N_AR = {
   'hero.cta1': 'استعرض المشاريع',
   'hero.cta2': 'تواصل معي',
   'hero.email': 'البريد الإلكتروني',
+  'hero.whatsapp': 'واتساب',
+  'contact.whatsapp': 'واتساب',
   'hero.years': 'سنوات في أودو',
   'hero.badge': 'أودو 11 ← 20 · Community و Enterprise',
 

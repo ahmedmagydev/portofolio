@@ -364,3 +364,8 @@ h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); font-weight: 800; letter-spacing: 
   [dir="rtl"] .photo-badge-top { right: -.6rem; }
   [dir="rtl"] .photo-badge-bottom { left: -.6rem; }
 }
+
+/* ---------- WhatsApp button ---------- */
+.btn-whatsapp { background: #25D366; color: #fff; }
+.btn-whatsapp:hover { box-shadow: 0 8px 24px rgba(37, 211, 102, .35); }
+.wa-icon { width: 18px; height: 18px; flex: none; }
