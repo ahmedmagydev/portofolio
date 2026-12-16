@@ -268,3 +268,9 @@ h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); font-weight: 800; letter-spacing: 
   .photo-badge-top { left: -.6rem; }
   .photo-badge-bottom { right: -.6rem; font-size: .74rem; }
 }
+
+/* ---------- Nav avatar ---------- */
+.brand-avatar {
+  width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: 55% 30%;
+  padding: 2px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
