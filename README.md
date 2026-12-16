@@ -7,6 +7,8 @@ A static site (HTML, CSS, vanilla JS) — no build step.
 - `index.html` — page layout and content
 - `css/style.css` — styles
 - `js/projects.js` — project catalogue (edit here to add a project)
+- `js/projects.ar.js` — Arabic titles and descriptions for each project
+- `js/i18n.js` — Arabic translations of the page text (English is the default, in `index.html`)
 - `js/main.js` — filters, search, counters, navigation
 
 ## Run locally

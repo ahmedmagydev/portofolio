@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,27 +7,32 @@
   <meta name="description" content="Ahmed Magdy — Senior Odoo & Python Developer. 5+ years building custom Odoo ERP modules, upgrades and integrations on Odoo 11–20 for clients in 15 countries across the Middle East, Europe and Africa." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <script>
     (function () {
-      try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+      var d = document.documentElement;
+      try {
+        var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+        if (localStorage.getItem('lang') === 'ar') { d.setAttribute('lang', 'ar'); d.setAttribute('dir', 'rtl'); }
+      } catch (e) {}
     })();
   </script>
 </head>
 <body>
   <header class="nav" id="nav">
     <div class="container nav-inner">
-      <a href="#top" class="brand"><img class="brand-avatar" src="assets/ahmed-magdy.jpg" alt="" width="36" height="36" /><span>Ahmed Magdy</span></a>
+      <a href="#top" class="brand"><img class="brand-avatar" src="assets/ahmed-magdy.jpg" alt="" width="36" height="36" /><span data-i18n="name">Ahmed Magdy</span></a>
       <nav class="nav-links" id="navLinks">
-        <a href="#about">About</a>
-        <a href="#featured">Highlights</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact" class="btn btn-sm">Contact</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#featured" data-i18n="nav.highlights">Highlights</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#contact" class="btn btn-sm" data-i18n="nav.contact">Contact</a>
       </nav>
       <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="عرض الموقع بالعربية" title="العربية / English"><span class="lang-ar">ع</span><span class="lang-en">EN</span></button>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -42,32 +47,32 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow"><span class="dot"></span> Available for Odoo projects</p>
-          <h1>Senior Odoo Developer<br /><span class="grad">building ERP that fits the business.</span></h1>
-          <p class="lead">I'm Ahmed Magdy, a Python &amp; Odoo developer based in Cairo. For 5+ years I've delivered custom modules, version upgrades and third-party integrations on Odoo 11–20, Community &amp; Enterprise, for clients in Lebanon, Saudi Arabia, the UAE, Egypt, Qatar, Bahrain, Oman, Turkey, Iraq, Libya, Germany, France, Spain, Ghana and Nigeria.</p>
+          <p class="eyebrow"><span class="dot"></span> <span data-i18n="hero.eyebrow">Available for Odoo projects</span></p>
+          <h1><span data-i18n="hero.title">Senior Odoo Developer</span><br /><span class="grad" data-i18n="hero.tagline">building ERP that fits the business.</span></h1>
+          <p class="lead" data-i18n="hero.lead">I'm Ahmed Magdy, a Python &amp; Odoo developer based in Cairo. For 5+ years I've delivered custom modules, version upgrades and third-party integrations on Odoo 11–20, Community &amp; Enterprise, for clients in Lebanon, Saudi Arabia, the UAE, Egypt, Qatar, Bahrain, Oman, Turkey, Iraq, Libya, Germany, France, Spain, Ghana and Nigeria.</p>
           <div class="hero-cta">
-            <a href="#projects" class="btn">View projects</a>
-            <a href="#contact" class="btn btn-ghost">Get in touch</a>
+            <a href="#projects" class="btn" data-i18n="hero.cta1">View projects</a>
+            <a href="#contact" class="btn btn-ghost" data-i18n="hero.cta2">Get in touch</a>
           </div>
           <div class="hero-links">
             <a href="https://github.com/ahmedmagydev" target="_blank" rel="noopener">GitHub</a>
             <a href="https://linkedin.com/in/ahmed-magdy-developer" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="mailto:mrahmed.am44@gmail.com">Email</a>
+            <a href="mailto:mrahmed.am44@gmail.com" data-i18n="hero.email">Email</a>
           </div>
         </div>
         <div class="hero-photo">
           <div class="photo-frame">
             <img src="assets/ahmed-magdy.jpg" alt="Ahmed Magdy, Senior Odoo Developer" width="1024" height="1024" />
           </div>
-          <div class="photo-badge photo-badge-top"><b>5+</b><span>years in Odoo</span></div>
-          <div class="photo-badge photo-badge-bottom"><span class="dot"></span><span>Odoo 11 → 20 · Community &amp; Enterprise</span></div>
+          <div class="photo-badge photo-badge-top"><b>5+</b><span data-i18n="hero.years">years in Odoo</span></div>
+          <div class="photo-badge photo-badge-bottom"><span class="dot"></span><span data-i18n="hero.badge">Odoo 11 → 20 · Community &amp; Enterprise</span></div>
         </div>
       </div>
       <div class="container stats">
-        <div class="stat"><b data-count="64" id="projectCount">0</b><span>Projects delivered</span></div>
-        <div class="stat"><b data-count="1883">0</b><span>Project modules</span></div>
-        <div class="stat"><b data-count="7">0</b><span>Odoo versions (11 → 20)</span></div>
-        <div class="stat"><b data-count="15">0</b><span>Countries served</span></div>
+        <div class="stat"><b data-count="64" id="projectCount">0</b><span data-i18n="stats.projects">Projects delivered</span></div>
+        <div class="stat"><b data-count="1883">0</b><span data-i18n="stats.modules">Project modules</span></div>
+        <div class="stat"><b data-count="7">0</b><span data-i18n="stats.versions">Odoo versions (11 → 20)</span></div>
+        <div class="stat"><b data-count="15">0</b><span data-i18n="stats.countries">Countries served</span></div>
       </div>
     </section>
 
@@ -75,10 +80,10 @@
     <section id="about" class="section">
       <div class="container about-grid">
         <div>
-          <p class="kicker">About</p>
-          <h2>From surveying sites to shipping ERP.</h2>
-        <div class="code-card about-code" aria-hidden="true">
-          <div class="code-head"><i></i><i></i><i></i><span>__manifest__.py</span></div>
+          <p class="kicker" data-i18n="about.kicker">About</p>
+          <h2 data-i18n="about.title">From surveying sites to shipping ERP.</h2>
+          <div class="code-card about-code" aria-hidden="true" dir="ltr">
+            <div class="code-head"><i></i><i></i><i></i><span>__manifest__.py</span></div>
 <pre><code><span class="k">{</span>
   <span class="s">'name'</span>: <span class="s">'Ahmed Magdy'</span>,
   <span class="s">'version'</span>: <span class="s">'19.0.5.0'</span>,
@@ -94,14 +99,14 @@
   ],
   <span class="s">'installable'</span>: <span class="n">True</span>,
 <span class="k">}</span></code></pre>
-        </div>
+          </div>
         </div>
         <div class="about-text">
-          <p>I started as a geomatics engineer on construction sites, then moved into software through ITI's Full-Stack Python programme. Since then I've worked almost entirely inside Odoo — the ORM, XML views, QWeb reports, OWL 2 and PostgreSQL.</p>
-          <p>My work covers the whole lifecycle: modelling a client's process into custom modules, migrating them across versions (17 → 18 → 19), wiring Odoo into marketplaces, payment gateways and biometric devices, and keeping shared libraries — like the Lebanese multi-currency accounting stack — stable for every client that depends on them.</p>
+          <p data-i18n="about.p1">I started as a geomatics engineer on construction sites, then moved into software through ITI's Full-Stack Python programme. Since then I've worked almost entirely inside Odoo — the ORM, XML views, QWeb reports, OWL 2 and PostgreSQL.</p>
+          <p data-i18n="about.p2">My work covers the whole lifecycle: modelling a client's process into custom modules, migrating them across versions (17 → 18 → 19), wiring Odoo into marketplaces, payment gateways and biometric devices, and keeping shared libraries — like the Lebanese multi-currency accounting stack — stable for every client that depends on them.</p>
           <ul class="pill-list">
-            <li>Custom modules</li><li>Version upgrades &amp; migration</li><li>Accounting &amp; multi-currency</li>
-            <li>POS</li><li>HR &amp; Payroll</li><li>Inventory &amp; MRP</li><li>REST / JSON-RPC APIs</li><li>Odoo.sh</li>
+            <li data-i18n="pill.1">Custom modules</li><li data-i18n="pill.2">Version upgrades &amp; migration</li><li data-i18n="pill.3">Accounting &amp; multi-currency</li>
+            <li data-i18n="pill.4">POS</li><li data-i18n="pill.5">HR &amp; Payroll</li><li data-i18n="pill.6">Inventory &amp; MRP</li><li>REST / JSON-RPC APIs</li><li>Odoo.sh</li>
           </ul>
         </div>
       </div>
@@ -110,44 +115,44 @@
     <!-- FEATURED -->
     <section id="featured" class="section section-alt">
       <div class="container">
-        <p class="kicker">Highlights</p>
-        <h2>Selected work</h2>
-        <p class="section-sub">A few projects that show the range — from construction ERP to AI-agent integrations.</p>
+        <p class="kicker" data-i18n="feat.kicker">Highlights</p>
+        <h2 data-i18n="feat.title">Selected work</h2>
+        <p class="section-sub" data-i18n="feat.sub">A few projects that show the range — from construction ERP to AI-agent integrations.</p>
         <div class="featured-grid">
           <article class="feature">
-            <span class="badge">Odoo 18 · Enterprise</span>
-            <h3>Contracting &amp; Construction ERP</h3>
-            <p>Multi-level building-structure management, XML import of 2020 Design projects, automatic raw-material requirements through BoM sync, site-readiness tracking for production planning, and Fiche Technique in CRM.</p>
-            <ul class="meta"><li>18 modules</li><li>62 models</li></ul>
+            <span class="badge" data-i18n="f1.badge">Odoo 18 · Enterprise</span>
+            <h3 data-i18n="f1.title">Contracting &amp; Construction ERP</h3>
+            <p data-i18n="f1.desc">Multi-level building-structure management, XML import of 2020 Design projects, automatic raw-material requirements through BoM sync, site-readiness tracking for production planning, and Fiche Technique in CRM.</p>
+            <ul class="meta"><li data-i18n="f1.m1">18 modules</li><li data-i18n="f1.m2">62 models</li></ul>
           </article>
           <article class="feature">
             <span class="badge">Odoo 18</span>
-            <h3>Marketplace Connectors</h3>
-            <p>Multi-store order import from Shopify, Amazon and TikTok Shop with per-instance configuration isolation, warehouse filtering, delivery-status handling and automatic credit notes for returns.</p>
-            <ul class="meta"><li>56 modules</li><li>87 models</li></ul>
+            <h3 data-i18n="f2.title">Marketplace Connectors</h3>
+            <p data-i18n="f2.desc">Multi-store order import from Shopify, Amazon and TikTok Shop with per-instance configuration isolation, warehouse filtering, delivery-status handling and automatic credit notes for returns.</p>
+            <ul class="meta"><li data-i18n="f2.m1">56 modules</li><li data-i18n="f2.m2">87 models</li></ul>
           </article>
           <article class="feature">
-            <span class="badge">Odoo 19 · Enterprise</span>
-            <h3>Odoo MCP Server for AI Agents</h3>
-            <p>A Model Context Protocol server that lets AI agents work with Odoo data securely over OAuth, alongside Lebanese accounting and service-receipt control in purchasing.</p>
-            <ul class="meta"><li>41 modules</li><li>16 routes</li></ul>
+            <span class="badge" data-i18n="f3.badge">Odoo 19 · Enterprise</span>
+            <h3 data-i18n="f3.title">Odoo MCP Server for AI Agents</h3>
+            <p data-i18n="f3.desc">A Model Context Protocol server that lets AI agents work with Odoo data securely over OAuth, alongside Lebanese accounting and service-receipt control in purchasing.</p>
+            <ul class="meta"><li data-i18n="f3.m1">41 modules</li><li data-i18n="f3.m2">16 routes</li></ul>
           </article>
           <article class="feature">
-            <span class="badge">Odoo 18 · Automotive</span>
-            <h3>Vehicle Repair &amp; Trading</h3>
-            <p>Repair-order lifecycle, spare-parts stock control and vehicle buying/selling integrated with accounting, plus a REST API that posts website bookings straight into Odoo.</p>
-            <ul class="meta"><li>41 modules</li><li>166 routes</li></ul>
+            <span class="badge" data-i18n="f4.badge">Odoo 18 · Automotive</span>
+            <h3 data-i18n="f4.title">Vehicle Repair &amp; Trading</h3>
+            <p data-i18n="f4.desc">Repair-order lifecycle, spare-parts stock control and vehicle buying/selling integrated with accounting, plus a REST API that posts website bookings straight into Odoo.</p>
+            <ul class="meta"><li data-i18n="f4.m1">41 modules</li><li data-i18n="f4.m2">166 routes</li></ul>
           </article>
           <article class="feature">
-            <span class="badge">Odoo 14 · Non-profit</span>
-            <h3>ODEX25 Charity Platform</h3>
-            <p>Beneficiaries, sponsorships, HR, payroll, budgets and fleet for a family of charities — one shared standard repository with per-client layers for Ensan, Ekraam and Jazala.</p>
-            <ul class="meta"><li>349 modules</li><li>1,276 models</li></ul>
+            <span class="badge" data-i18n="f5.badge">Odoo 14 · Non-profit</span>
+            <h3 data-i18n="f5.title">ODEX25 Charity Platform</h3>
+            <p data-i18n="f5.desc">Beneficiaries, sponsorships, HR, payroll, budgets and fleet for a family of charities — one shared standard repository with per-client layers for Ensan, Ekraam and Jazala.</p>
+            <ul class="meta"><li data-i18n="f5.m1">349 modules</li><li data-i18n="f5.m2">1,276 models</li></ul>
           </article>
           <article class="feature">
             <span class="badge">Odoo 16 → 19</span>
-            <h3>Upgrades &amp; Shared Libraries</h3>
-            <p>Migrating a JWT REST API, post-dated cheques, payment gateways and the Lebanese accounting library through breaking changes in session handling and OWL 2 conventions.</p>
+            <h3 data-i18n="f6.title">Upgrades &amp; Shared Libraries</h3>
+            <p data-i18n="f6.desc">Migrating a JWT REST API, post-dated cheques, payment gateways and the Lebanese accounting library through breaking changes in session handling and OWL 2 conventions.</p>
             <ul class="meta"><li>17 → 18 → 19</li><li>Odoo.sh</li></ul>
           </article>
         </div>
@@ -157,15 +162,15 @@
     <!-- PROJECTS -->
     <section id="projects" class="section">
       <div class="container">
-        <p class="kicker">Portfolio</p>
-        <h2>All projects</h2>
-        <p class="section-sub">Every Odoo repository I've worked on, grouped by version. Numbers come from reading each codebase: modules · models · HTTP routes.</p>
+        <p class="kicker" data-i18n="proj.kicker">Portfolio</p>
+        <h2 data-i18n="proj.title">All projects</h2>
+        <p class="section-sub" data-i18n="proj.sub">Every Odoo repository I've worked on, grouped by version. Numbers come from reading each codebase: modules · models · HTTP routes.</p>
 
         <div class="filters">
           <div class="chips" id="versionChips" role="tablist" aria-label="Filter by version"></div>
           <div class="filter-row">
             <select id="tagSelect" aria-label="Filter by area"></select>
-            <input id="search" type="search" placeholder="Search projects…" aria-label="Search projects" />
+            <input id="search" type="search" placeholder="Search projects…" data-i18n-placeholder="proj.search" aria-label="Search projects" />
           </div>
         </div>
         <p class="result-count" id="resultCount"></p>
@@ -176,58 +181,58 @@
     <!-- EXPERIENCE -->
     <section id="experience" class="section section-alt">
       <div class="container">
-        <p class="kicker">Career</p>
-        <h2>Experience</h2>
+        <p class="kicker" data-i18n="exp.kicker">Career</p>
+        <h2 data-i18n="exp.title">Experience</h2>
         <ol class="timeline">
           <li>
-            <div class="tl-head"><h3>Senior Odoo Developer — Azkatech S.A.L</h3><span>Oct 2025 – Sep 2026</span></div>
-            <p class="tl-sub">Beirut, Lebanon · Remote · 8+ client projects on Odoo 16–19</p>
+            <div class="tl-head"><h3 data-i18n="e1.h">Senior Odoo Developer — Azkatech S.A.L</h3><span data-i18n="e1.d">Oct 2025 – Sep 2026</span></div>
+            <p class="tl-sub" data-i18n="e1.s">Beirut, Lebanon · Remote · 8+ client projects on Odoo 16–19</p>
             <ul>
-              <li>Developed and maintained 20+ custom modules across 8+ client repositories on Odoo.sh, including several 17 → 18 → 19 upgrade projects.</li>
-              <li>Built a construction ERP, Shopify &amp; TikTok Shop connectors, and a BioTime attendance integration with timezone correction and duplicate prevention.</li>
-              <li>Customised multi-currency Trial Balance and consolidation reports and multi-level vendor-bill budget approvals.</li>
+              <li data-i18n="e1.1">Developed and maintained 20+ custom modules across 8+ client repositories on Odoo.sh, including several 17 → 18 → 19 upgrade projects.</li>
+              <li data-i18n="e1.2">Built a construction ERP, Shopify &amp; TikTok Shop connectors, and a BioTime attendance integration with timezone correction and duplicate prevention.</li>
+              <li data-i18n="e1.3">Customised multi-currency Trial Balance and consolidation reports and multi-level vendor-bill budget approvals.</li>
             </ul>
           </li>
           <li>
-            <div class="tl-head"><h3>Odoo Developer — Seven Group</h3><span>Dec 2024 – Present</span></div>
-            <p class="tl-sub">Part-time · Remote · Odoo 18 · Automotive</p>
+            <div class="tl-head"><h3 data-i18n="e2.h">Odoo Developer — Seven Group</h3><span data-i18n="e2.d">Dec 2024 – Present</span></div>
+            <p class="tl-sub" data-i18n="e2.s">Part-time · Remote · Odoo 18 · Automotive</p>
             <ul>
-              <li>Delivered a vehicle repair &amp; trading solution integrated with accounting.</li>
-              <li>Connected the company website and booking dashboard to Odoo through a REST API.</li>
-              <li>Resolved installation failures, PostgreSQL deadlocks and cross-module dependency issues on staging.</li>
+              <li data-i18n="e2.1">Delivered a vehicle repair &amp; trading solution integrated with accounting.</li>
+              <li data-i18n="e2.2">Connected the company website and booking dashboard to Odoo through a REST API.</li>
+              <li data-i18n="e2.3">Resolved installation failures, PostgreSQL deadlocks and cross-module dependency issues on staging.</li>
             </ul>
           </li>
           <li>
-            <div class="tl-head"><h3>Mid-Level Python / Odoo Developer — Raqmeyat</h3><span>Aug 2024 – Oct 2025</span></div>
-            <p class="tl-sub">On-site · Client: Ritsol (Saudi Arabia)</p>
+            <div class="tl-head"><h3 data-i18n="e3.h">Mid-Level Python / Odoo Developer — Raqmeyat</h3><span data-i18n="e3.d">Aug 2024 – Oct 2025</span></div>
+            <p class="tl-sub" data-i18n="e3.s">On-site · Client: Ritsol (Saudi Arabia)</p>
             <ul>
-              <li>POS suite: shift-based sales reports, per-employee button permissions, refund restrictions and order limits.</li>
-              <li>Warehouse-based analytic distribution across purchase, sales and POS; country-based round-robin CRM lead routing.</li>
-              <li>Automated Amazon orders from quotation through payment reconciliation.</li>
+              <li data-i18n="e3.1">POS suite: shift-based sales reports, per-employee button permissions, refund restrictions and order limits.</li>
+              <li data-i18n="e3.2">Warehouse-based analytic distribution across purchase, sales and POS; country-based round-robin CRM lead routing.</li>
+              <li data-i18n="e3.3">Automated Amazon orders from quotation through payment reconciliation.</li>
             </ul>
           </li>
           <li>
-            <div class="tl-head"><h3>Mid-Level Python / Odoo Developer — Alhayat Digital</h3><span>Mar 2024 – Aug 2024</span></div>
-            <p class="tl-sub">Saudi Arabia · On-site</p>
+            <div class="tl-head"><h3 data-i18n="e4.h">Mid-Level Python / Odoo Developer — Alhayat Digital</h3><span data-i18n="e4.d">Mar 2024 – Aug 2024</span></div>
+            <p class="tl-sub" data-i18n="e4.s">Saudi Arabia · On-site</p>
             <ul>
-              <li>GCC payroll rules for the UAE, Egypt and Saudi Arabia; refund approval workflows and supplier-code validation.</li>
+              <li data-i18n="e4.1">GCC payroll rules for the UAE, Egypt and Saudi Arabia; refund approval workflows and supplier-code validation.</li>
             </ul>
           </li>
           <li>
-            <div class="tl-head"><h3>Odoo Developer — Kaizen Principles</h3><span>Apr 2023 – Mar 2024</span></div>
-            <p class="tl-sub">Dubai, UAE · Remote · Odoo 16</p>
+            <div class="tl-head"><h3 data-i18n="e5.h">Odoo Developer — Kaizen Principles</h3><span data-i18n="e5.d">Apr 2023 – Mar 2024</span></div>
+            <p class="tl-sub" data-i18n="e5.s">Dubai, UAE · Remote · Odoo 16</p>
             <ul>
-              <li>Delivered 6+ multi-company implementations (Ejari real estate, Actan, Superior), custom QWeb PDF reports and multi-warehouse setups.</li>
+              <li data-i18n="e5.1">Delivered 6+ multi-company implementations (Ejari real estate, Actan, Superior), custom QWeb PDF reports and multi-warehouse setups.</li>
             </ul>
           </li>
           <li>
-            <div class="tl-head"><h3>Odoo Developer — United Distributors Egypt</h3><span>May 2023 – Aug 2023</span></div>
-            <p class="tl-sub">Egypt · Remote · Distribution</p>
-            <ul><li>Customised Sales, Purchase and Inventory workflows for a distribution business.</li></ul>
+            <div class="tl-head"><h3 data-i18n="e6.h">Odoo Developer — United Distributors Egypt</h3><span data-i18n="e6.d">May 2023 – Aug 2023</span></div>
+            <p class="tl-sub" data-i18n="e6.s">Egypt · Remote · Distribution</p>
+            <ul><li data-i18n="e6.1">Customised Sales, Purchase and Inventory workflows for a distribution business.</li></ul>
           </li>
           <li>
-            <div class="tl-head"><h3>Surveying Engineer — The Arab Contractors; Concord</h3><span>Jan 2022 – Nov 2022</span></div>
-            <p class="tl-sub">Cairo, Egypt · Site surveying with Autodesk Civil 3D</p>
+            <div class="tl-head"><h3 data-i18n="e7.h">Surveying Engineer — The Arab Contractors; Concord</h3><span data-i18n="e7.d">Jan 2022 – Nov 2022</span></div>
+            <p class="tl-sub" data-i18n="e7.s">Cairo, Egypt · Site surveying with Autodesk Civil 3D</p>
           </li>
         </ol>
       </div>
@@ -236,24 +241,24 @@
     <!-- SKILLS -->
     <section id="skills" class="section">
       <div class="container">
-        <p class="kicker">Toolbox</p>
-        <h2>Skills</h2>
+        <p class="kicker" data-i18n="skills.kicker">Toolbox</p>
+        <h2 data-i18n="skills.title">Skills</h2>
         <div class="skills-grid">
-          <div class="skill-card"><h3>Odoo</h3><p>Odoo 11–20 Community &amp; Enterprise · ORM · XML views · QWeb (PDF/Excel) · OWL 2 · Odoo.sh · upgrade &amp; migration</p></div>
-          <div class="skill-card"><h3>Odoo Apps</h3><p>Accounting · POS · Inventory · Sales · Purchase · CRM · HR · Payroll · Attendance · MRP / BoM · Website · eCommerce · Portal</p></div>
-          <div class="skill-card"><h3>Languages &amp; Frameworks</h3><p>Python · JavaScript · Django · DRF · Flask · FastAPI · HTML · CSS · Bootstrap · jQuery · React</p></div>
-          <div class="skill-card"><h3>Integrations</h3><p>REST · XML-RPC · JSON-RPC · JWT · OAuth · Shopify · Amazon · TikTok Shop · WooCommerce · BioTime · ZKTeco · WhatsApp / SMS</p></div>
-          <div class="skill-card"><h3>Databases</h3><p>PostgreSQL · MySQL · SQLite · SQL Server</p></div>
-          <div class="skill-card"><h3>Tools</h3><p>Git · GitHub · GitLab · Docker · Linux · Shell · Apache · Claude Code · unit tests &amp; code review</p></div>
+          <div class="skill-card"><h3>Odoo</h3><p data-i18n="sk.1">Odoo 11–20 Community &amp; Enterprise · ORM · XML views · QWeb (PDF/Excel) · OWL 2 · Odoo.sh · upgrade &amp; migration</p></div>
+          <div class="skill-card"><h3 data-i18n="sk.2h">Odoo Apps</h3><p data-i18n="sk.2">Accounting · POS · Inventory · Sales · Purchase · CRM · HR · Payroll · Attendance · MRP / BoM · Website · eCommerce · Portal</p></div>
+          <div class="skill-card"><h3 data-i18n="sk.3h">Languages &amp; Frameworks</h3><p>Python · JavaScript · Django · DRF · Flask · FastAPI · HTML · CSS · Bootstrap · jQuery · React</p></div>
+          <div class="skill-card"><h3 data-i18n="sk.4h">Integrations</h3><p>REST · XML-RPC · JSON-RPC · JWT · OAuth · Shopify · Amazon · TikTok Shop · WooCommerce · BioTime · ZKTeco · WhatsApp / SMS</p></div>
+          <div class="skill-card"><h3 data-i18n="sk.5h">Databases</h3><p>PostgreSQL · MySQL · SQLite · SQL Server</p></div>
+          <div class="skill-card"><h3 data-i18n="sk.6h">Tools</h3><p data-i18n="sk.6">Git · GitHub · GitLab · Docker · Linux · Shell · Apache · Claude Code · unit tests &amp; code review</p></div>
         </div>
 
         <div class="edu">
-          <div><h3>Education</h3>
-            <p><b>Full-Stack Web Development using Python</b> — Information Technology Institute (ITI), 2022–2023</p>
-            <p><b>B.Sc. Geomatics Engineering</b> — Faculty of Engineering Shubra, Benha University, 2020</p>
+          <div><h3 data-i18n="edu.h">Education</h3>
+            <p data-i18n="edu.1"><b>Full-Stack Web Development using Python</b> — Information Technology Institute (ITI), 2022–2023</p>
+            <p data-i18n="edu.2"><b>B.Sc. Geomatics Engineering</b> — Faculty of Engineering Shubra, Benha University, 2020</p>
           </div>
-          <div><h3>Languages</h3>
-            <p>Arabic — native<br />English — professional working proficiency</p>
+          <div><h3 data-i18n="lang.h">Languages</h3>
+            <p data-i18n="lang.p">Arabic — native<br />English — professional working proficiency</p>
           </div>
         </div>
       </div>
@@ -262,8 +267,8 @@
     <!-- CONTACT -->
     <section id="contact" class="section contact">
       <div class="container contact-box">
-        <h2>Have an Odoo project in mind?</h2>
-        <p>Custom modules, upgrades, integrations or a rescue job — I'd be glad to hear about it.</p>
+        <h2 data-i18n="contact.title">Have an Odoo project in mind?</h2>
+        <p data-i18n="contact.sub">Custom modules, upgrades, integrations or a rescue job — I'd be glad to hear about it.</p>
         <div class="hero-cta center">
           <a href="mailto:mrahmed.am44@gmail.com" class="btn">mrahmed.am44@gmail.com</a>
           <a href="https://linkedin.com/in/ahmed-magdy-developer" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
@@ -275,12 +280,14 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© <span id="year"></span> Ahmed Magdy · Cairo, Egypt</span>
-      <a href="#top">Back to top ↑</a>
+      <span>© <span id="year"></span> <span data-i18n="footer.name">Ahmed Magdy · Cairo, Egypt</span></span>
+      <a href="#top" data-i18n="footer.top">Back to top ↑</a>
     </div>
   </footer>
 
   <script src="js/projects.js"></script>
+  <script src="js/projects.ar.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

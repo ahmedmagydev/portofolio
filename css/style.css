@@ -331,3 +331,36 @@ h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); font-weight: 800; letter-spacing: 
 [data-theme="light"] .ver:not(.ver-other) { border-color: color-mix(in srgb, currentColor 35%, transparent); background: color-mix(in srgb, currentColor 6%, transparent); }
 [data-theme="light"] .badge { background: rgba(14, 143, 131, .07); border-color: rgba(14, 143, 131, .3); }
 [data-theme="light"] .photo-frame img { background: #e9ecf4; }
+
+/* ---------- Language toggle ---------- */
+.lang-toggle {
+  display: grid; place-items: center; min-width: 38px; height: 38px; padding: 0 .55rem; border-radius: 10px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line); color: var(--text);
+  font: 600 .85rem 'Inter', 'IBM Plex Sans Arabic', sans-serif; transition: border-color .2s;
+}
+.lang-toggle:hover { border-color: var(--accent-2); }
+.lang-toggle .lang-ar { font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 1rem; line-height: 1; }
+.lang-toggle .lang-en { display: none; }
+[lang="ar"] .lang-toggle .lang-ar { display: none; }
+[lang="ar"] .lang-toggle .lang-en { display: inline; }
+
+/* ---------- Arabic / RTL ---------- */
+[lang="ar"] body { font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif; line-height: 1.8; }
+[lang="ar"] h1, [lang="ar"] h2, [lang="ar"] h3, [lang="ar"] .stat b { letter-spacing: 0; }
+[lang="ar"] h1 { line-height: 1.35; }
+[lang="ar"] h2 { line-height: 1.4; }
+[lang="ar"] .kicker { font-family: 'IBM Plex Sans Arabic', sans-serif; letter-spacing: 0; font-size: .88rem; font-weight: 600; }
+[lang="ar"] .result-count, [lang="ar"] .nums, [lang="ar"] .meta, [lang="ar"] .tl-head span, [lang="ar"] .badge { font-family: 'IBM Plex Sans Arabic', var(--mono); }
+[dir="rtl"] .repo { text-align: right; display: block; }
+[dir="rtl"] .timeline { padding-left: 0; padding-right: 1.8rem; }
+[dir="rtl"] .timeline::before { left: auto; right: 5px; }
+[dir="rtl"] .timeline > li::before { left: auto; right: -1.8rem; }
+[dir="rtl"] .timeline ul { padding-left: 0; padding-right: 1.1rem; }
+[dir="rtl"] .photo-badge-top { left: auto; right: -1.6rem; align-items: flex-end; }
+[dir="rtl"] .photo-badge-bottom { right: auto; left: -1.6rem; }
+[dir="rtl"] .chip small { margin-left: 0; margin-right: .25rem; }
+[dir="rtl"] .code-card { text-align: left; }
+@media (max-width: 720px) {
+  [dir="rtl"] .photo-badge-top { right: -.6rem; }
+  [dir="rtl"] .photo-badge-bottom { left: -.6rem; }
+}
